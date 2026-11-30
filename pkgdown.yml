@@ -1,0 +1,9 @@
+pandoc: 3.8.3
+pkgdown: 2.2.1
+pkgdown_sha: ~
+articles:
+  analise-producao-mel: analise-producao-mel.html
+last_built: 2026-11-30T04:07Z
+urls:
+  reference: https://annelisepoletto.github.io/tdr-projeto/reference
+  article: https://annelisepoletto.github.io/tdr-projeto/articles
