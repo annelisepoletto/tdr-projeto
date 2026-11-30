@@ -41,7 +41,7 @@
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">juntar_cadastro</span><span class="op">(</span><span class="va">producao</span>, <span class="va">cadastro</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">juntar_cadastro</span><span class="op">(</span><span class="va">producao</span>, cadastro <span class="op">=</span> <span class="fu"><a href="ler_cadastro.html">ler_cadastro</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -49,18 +49,39 @@
 
 
 <dl><dt id="arg-producao">producao<a class="anchor" aria-label="anchor" href="#arg-producao"></a></dt>
-<dd><p>Tabela de produção no formato longo.</p></dd>
+<dd><p>Tabela de produção no formato longo,
+contendo código, ano, mês e quantidade de mel.</p></dd>
 
 
 <dt id="arg-cadastro">cadastro<a class="anchor" aria-label="anchor" href="#arg-cadastro"></a></dt>
-<dd><p>Tabela de informações cadastrais.</p></dd>
+<dd><p>Tabela com as informações cadastrais
+das unidades. Por padrão, utiliza o cadastro incluído
+em inst/extdata.</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>Tabela integrada com produção relativa.</p>
+    <p>Tabela integrada com as informações cadastrais
+e a produção relativa por colmeia.</p>
     </div>
 
+    <div class="section level2">
+    <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">producao</span> <span class="op">&lt;-</span> <span class="fu"><a href="empilhar_anos.html">empilhar_anos</a></span><span class="op">(</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">dados_completos</span> <span class="op">&lt;-</span> <span class="fu">juntar_cadastro</span><span class="op">(</span><span class="va">producao</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">dados_completos</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 6 x 8</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   codigo   ano mes     mel nome                    florada colmeias mel_relativo</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;fct&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span> AP01    <span style="text-decoration: underline;">2</span>023 jan    965. <span style="color: #949494;">"</span>Api\u00e1rio Primaver~ Laranj~      268        3.60 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">2</span> AP01    <span style="text-decoration: underline;">2</span>023 fev     <span style="color: #BB0000;">NA</span>  <span style="color: #949494;">"</span>Api\u00e1rio Primaver~ Laranj~      268       <span style="color: #BB0000;">NA</span>    </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">3</span> AP01    <span style="text-decoration: underline;">2</span>023 mar    585. <span style="color: #949494;">"</span>Api\u00e1rio Primaver~ Laranj~      268        2.18 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">4</span> AP01    <span style="text-decoration: underline;">2</span>023 abr    296. <span style="color: #949494;">"</span>Api\u00e1rio Primaver~ Laranj~      268        1.10 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">5</span> AP01    <span style="text-decoration: underline;">2</span>023 mai    175  <span style="color: #949494;">"</span>Api\u00e1rio Primaver~ Laranj~      268        0.653</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">6</span> AP01    <span style="text-decoration: underline;">2</span>023 jun    131. <span style="color: #949494;">"</span>Api\u00e1rio Primaver~ Laranj~      268        0.488</span>
+<span class="r-in"><span></span></span>
+</code></pre></div>
+    </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>
 

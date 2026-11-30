@@ -65,10 +65,12 @@ Desenvolvido por Annelise Poletto.
   : Dados de produção de mel
 - [`arrumar_producao()`](https://annelisepoletto.github.io/tdr-projeto/reference/arrumar_producao.md)
   : Transforma a produção mensal para o formato longo
+- [`caminho_extdata()`](https://annelisepoletto.github.io/tdr-projeto/reference/caminho_extdata.md)
+  : Localiza um arquivo de dados incluído no pacote
 - [`conferir_producao()`](https://annelisepoletto.github.io/tdr-projeto/reference/conferir_producao.md)
   : Conferir a produção anual
 - [`empilhar_anos()`](https://annelisepoletto.github.io/tdr-projeto/reference/empilhar_anos.md)
-  : Empilha os arquivos anuais de produção
+  : Empilha os três arquivos anuais de produção
 - [`juntar_cadastro()`](https://annelisepoletto.github.io/tdr-projeto/reference/juntar_cadastro.md)
   : Junta a produção ao cadastro e calcula a produção relativa
 - [`ler_cadastro()`](https://annelisepoletto.github.io/tdr-projeto/reference/ler_cadastro.md)

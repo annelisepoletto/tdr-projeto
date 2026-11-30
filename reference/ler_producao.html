@@ -41,7 +41,7 @@
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">ler_producao</span><span class="op">(</span><span class="va">caminho</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">ler_producao</span><span class="op">(</span>caminho <span class="op">=</span> <span class="fu"><a href="caminho_extdata.html">caminho_extdata</a></span><span class="op">(</span><span class="st">"mel_2023.csv"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -49,7 +49,8 @@
 
 
 <dl><dt id="arg-caminho">caminho<a class="anchor" aria-label="anchor" href="#arg-caminho"></a></dt>
-<dd><p>Caminho do arquivo anual de produção.</p></dd>
+<dd><p>Caminho do arquivo anual de produção.
+Por padrão, utiliza mel_2023.csv, incluído em inst/extdata.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -57,6 +58,22 @@
     <p>Tabela com a produção mensal das unidades.</p>
     </div>
 
+    <div class="section level2">
+    <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">producao</span> <span class="op">&lt;-</span> <span class="fu">ler_producao</span><span class="op">(</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">producao</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 6 x 13</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   codigo   jan   fev   mar   abr   mai   jun   jul   ago   set   out   nov   dez</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span> AP01    965.   <span style="color: #BB0000;">NA</span>   585. 296.  175   131.  127.   229.  533. <span style="text-decoration: underline;">1</span>002. <span style="text-decoration: underline;">1</span>224. <span style="text-decoration: underline;">1</span>137.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">2</span> AP02   <span style="text-decoration: underline;">1</span>310. <span style="text-decoration: underline;">1</span>069.  598. 397.   <span style="color: #BB0000;">NA</span>   163.  171.   336.  684. <span style="text-decoration: underline;">1</span>256. <span style="text-decoration: underline;">1</span>504. <span style="text-decoration: underline;">1</span>706.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">3</span> AP03   <span style="text-decoration: underline;">1</span>050.  772.  477. 330.  168.  113.  129.   228.  494.  927. <span style="text-decoration: underline;">1</span>272. <span style="text-decoration: underline;">1</span>153.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">4</span> AP04    237.  222.  160.  90.9  56.3  33.9  34.9   62   162   290.  335   311.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">5</span> AP05     <span style="color: #BB0000;">NA</span>   429.  361. 168.   95.2  65.6  58.2  146.  277.  525.  817.  659.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">6</span> AP07   <span style="text-decoration: underline;">1</span>202.  848.  710. 364.  231.  134.  134.   261.  630. <span style="text-decoration: underline;">1</span>126. <span style="text-decoration: underline;">1</span>472. <span style="text-decoration: underline;">1</span>411.</span>
+<span class="r-in"><span></span></span>
+</code></pre></div>
+    </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>
 

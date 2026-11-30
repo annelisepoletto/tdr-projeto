@@ -41,7 +41,7 @@
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">ler_cadastro</span><span class="op">(</span><span class="va">caminho</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">ler_cadastro</span><span class="op">(</span>caminho <span class="op">=</span> <span class="fu"><a href="caminho_extdata.html">caminho_extdata</a></span><span class="op">(</span><span class="st">"cadastro.csv"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -49,14 +49,31 @@
 
 
 <dl><dt id="arg-caminho">caminho<a class="anchor" aria-label="anchor" href="#arg-caminho"></a></dt>
-<dd><p>Caminho do arquivo cadastro.csv.</p></dd>
+<dd><p>Caminho do arquivo cadastro.csv.
+Por padrão, utiliza o arquivo incluído em inst/extdata.</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>Tabela com as informações cadastrais.</p>
+    <p>Tabela com as informações cadastrais das unidades.</p>
     </div>
 
+    <div class="section level2">
+    <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">cadastro</span> <span class="op">&lt;-</span> <span class="fu">ler_cadastro</span><span class="op">(</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">cadastro</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 6 x 4</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   codigo nome                                 florada    colmeias</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                                <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;int&gt;</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span> AP01   <span style="color: #949494;">"</span>Api\u00e1rio Primavera<span style="color: #949494;">"</span>             Laranjeira      268</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">2</span> AP02   <span style="color: #949494;">"</span>Api\u00e1rio Tr\u00eas Irm\u00e3os<span style="color: #949494;">"</span> Laranjeira      299</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">3</span> AP03   <span style="color: #949494;">"</span>Api\u00e1rio Boa Esperan\u00e7a<span style="color: #949494;">"</span>    Silvestre       274</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">4</span> AP04   <span style="color: #949494;">"</span>Api\u00e1rio Cap\u00e3o Alto<span style="color: #949494;">"</span>       Eucalipto        71</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">5</span> AP05   <span style="color: #949494;">"</span>Api\u00e1rio Monte Alegre<span style="color: #949494;">"</span>          Silvestre       133</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">6</span> AP06   <span style="color: #949494;">"</span>Api\u00e1rio Bela Vista<span style="color: #949494;">"</span>            Laranjeira       82</span>
+<span class="r-in"><span></span></span>
+</code></pre></div>
+    </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>
 

@@ -49,14 +49,38 @@
 
 
 <dl><dt id="arg-dados">dados<a class="anchor" aria-label="anchor" href="#arg-dados"></a></dt>
-<dd><p>Tabela de produção anual no formato largo.</p></dd>
+<dd><p>Tabela de produção anual no formato largo,
+contendo o código da unidade, o ano e os doze meses.</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>Tabela com uma linha por unidade e mês.</p>
+    <p>Tabela com uma linha por unidade, ano e mês,
+com os meses organizados em ordem cronológica.</p>
     </div>
 
+    <div class="section level2">
+    <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">dados</span> <span class="op">&lt;-</span> <span class="fu"><a href="ler_producao.html">ler_producao</a></span><span class="op">(</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">dados</span><span class="op">$</span><span class="va">ano</span> <span class="op">&lt;-</span> <span class="fl">2023L</span></span></span>
+<span class="r-in"><span><span class="fu">arrumar_producao</span><span class="op">(</span><span class="va">dados</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 96 x 4</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    codigo   ano mes     mel</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;fct&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span> AP01    <span style="text-decoration: underline;">2</span>023 jan    965.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 2</span> AP01    <span style="text-decoration: underline;">2</span>023 fev     <span style="color: #BB0000;">NA</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 3</span> AP01    <span style="text-decoration: underline;">2</span>023 mar    585.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 4</span> AP01    <span style="text-decoration: underline;">2</span>023 abr    296.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 5</span> AP01    <span style="text-decoration: underline;">2</span>023 mai    175 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 6</span> AP01    <span style="text-decoration: underline;">2</span>023 jun    131.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 7</span> AP01    <span style="text-decoration: underline;">2</span>023 jul    127.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span> AP01    <span style="text-decoration: underline;">2</span>023 ago    229.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span> AP01    <span style="text-decoration: underline;">2</span>023 set    533.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span> AP01    <span style="text-decoration: underline;">2</span>023 out   <span style="text-decoration: underline;">1</span>002.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># i 86 more rows</span></span>
+<span class="r-in"><span></span></span>
+</code></pre></div>
+    </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>
 
