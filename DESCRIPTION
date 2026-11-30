@@ -23,6 +23,7 @@ Depends:
 LazyData: true
 Suggests: 
     knitr,
+    quarto,
     rmarkdown,
     testthat
-VignetteBuilder: knitr
+VignetteBuilder: knitr, quarto
