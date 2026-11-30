@@ -1,26 +1,25 @@
-# Carrega as funções do pacote
-source("R/leitura.R")
-source("R/transformar.R")
-source("R/resumos.R")
 
-# Lê o cadastro das unidades produtoras
-cadastro <- ler_cadastro(
-  "data-raw/dados/cadastro.csv"
-)
+# ============================================================
+# Preparacao do conjunto de dados DATASET
+# ============================================================
 
-# Lê e empilha os arquivos anuais de produção
-producao <- empilhar_anos(
-  c(
-    "data-raw/dados/mel_2023.csv",
-    "data-raw/dados/mel_2024.csv",
-    "data-raw/dados/mel_2025.csv"
-  )
-)
+# Carrega as funcoes atuais do pacote em desenvolvimento
+devtools::load_all()
 
-# Integra a produção ao cadastro
-DATASET <- juntar_cadastro(
-  producao,
-  cadastro
+# Le e empilha os arquivos anuais de producao
+producao <- empilhar_anos()
+
+# Le o cadastro das unidades produtoras
+cadastro <- ler_cadastro()
+
+# Integra a producao ao cadastro
+DATASET <- juntar_cadastro(producao, cadastro)
+
+# Confere a estrutura do conjunto de dados
+stopifnot(
+  inherits(DATASET, "boletim"),
+  nrow(DATASET) == 288,
+  ncol(DATASET) == 8
 )
 
 # Salva o conjunto de dados no pacote

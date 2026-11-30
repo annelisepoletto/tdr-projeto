@@ -106,9 +106,64 @@ empilhar_anos <- function(
   )
   
   dados_todos <- dplyr::bind_rows(dados_anos)
-  
   arrumar_producao(dados_todos)
 }
+  
+  
+  #' Transforma a produção mensal para o formato longo
+  #'
+  #' Transforma os dados anuais do formato largo para o formato longo,
+  #' organizando os meses em ordem cronológica e atribuindo a classe
+  #' boletim ao resultado.
+  #'
+  #' @param dados Tabela de produção anual no formato largo,
+  #' contendo o código da unidade, o ano e os doze meses.
+  #'
+  #' @returns Um tibble da classe boletim, com uma linha por unidade,
+  #' ano e mês.
+  #'
+  #' @examples
+  #' dados <- ler_producao()
+  #' dados$ano <- 2023L
+  #' arrumar_producao(dados)
+  #'
+  #' @export
+  arrumar_producao <- function(dados) {
+    
+    meses <- c(
+      "jan", "fev", "mar", "abr", "mai", "jun",
+      "jul", "ago", "set", "out", "nov", "dez"
+    )
+    
+    if (!is.data.frame(dados)) {
+      rlang::abort(
+        "O argumento dados deve ser uma tabela.",
+        class = "boletim_dados_invalidos"
+      )
+    }
+    
+    validar_colunas(
+      dados,
+      c("codigo", "ano", meses),
+      "dados"
+    )
+    
+    resultado <- dados |>
+      tidyr::pivot_longer(
+        cols = dplyr::all_of(meses),
+        names_to = "mes",
+        values_to = "mel"
+      ) |>
+      dplyr::mutate(
+        mes = factor(mes, levels = meses)
+      ) |>
+      dplyr::arrange(codigo, ano, mes)
+    
+    class(resultado) <- c("boletim", class(resultado))
+    
+    resultado
+  }
+  
 
 
 #' Junta a produção ao cadastro e calcula a produção relativa
