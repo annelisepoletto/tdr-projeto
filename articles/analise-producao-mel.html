@@ -63,7 +63,9 @@
     
     
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://annelisepoletto.github.io/tdr-projeto/">boletim</a></span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://annelisepoletto.github.io/tdr-projeto/">boletim</a></span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"DATASET"</span>, package <span class="op">=</span> <span class="st">"boletim"</span><span class="op">)</span></span></code></pre></div>
 <div class="section level2">
 <h2 id="introdução">Introdução<a class="anchor" aria-label="anchor" href="#introdu%C3%A7%C3%A3o"></a>
 </h2>
@@ -76,8 +78,11 @@ sobre a produção mensal de mel, as características das unidades
 produtoras e a produtividade relativa ao número de colmeias.</p>
 <p>O objetivo é explorar a distribuição da produção entre as unidades,
 comparar os resultados por categoria de florada e ano, além de
-investigar padrões sazonais da produtividade. ## Conhecendo a base de
-dados</p>
+investigar padrões sazonais da produtividade.</p>
+</div>
+<div class="section level2">
+<h2 id="conhecendo-a-base-de-dados">Conhecendo a base de dados<a class="anchor" aria-label="anchor" href="#conhecendo-a-base-de-dados"></a>
+</h2>
 <p>O conjunto de dados <code>DATASET</code> contém informações mensais
 sobre a produção de mel das unidades produtoras nos anos de 2023, 2024 e
 2025.</p>
@@ -85,46 +90,74 @@ sobre a produção de mel das unidades produtoras nos anos de 2023, 2024 e
 A base inclui informações sobre o código e o nome da unidade, a
 categoria de florada, o número de colmeias, a quantidade de mel
 produzida e a produtividade relativa ao número de colmeias.</p>
-<p>A seguir, apresentamos as primeiras observações da base.</p>
+<p>O objeto pertence à classe <code>boletim</code>, que possui métodos
+próprios de impressão, resumo e visualização.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">DATASET</span><span class="op">)</span></span>
-<span><span class="co">#&gt;   codigo  ano mes   mel                     nome    florada colmeias</span></span>
-<span><span class="co">#&gt; 1   AP01 2023 jan 965.3 Api&lt;U+00E1&gt;rio Primavera Laranjeira      268</span></span>
-<span><span class="co">#&gt; 2   AP01 2023 fev    NA Api&lt;U+00E1&gt;rio Primavera Laranjeira      268</span></span>
-<span><span class="co">#&gt; 3   AP01 2023 mar 585.2 Api&lt;U+00E1&gt;rio Primavera Laranjeira      268</span></span>
-<span><span class="co">#&gt; 4   AP01 2023 abr 295.8 Api&lt;U+00E1&gt;rio Primavera Laranjeira      268</span></span>
-<span><span class="co">#&gt; 5   AP01 2023 mai 175.0 Api&lt;U+00E1&gt;rio Primavera Laranjeira      268</span></span>
-<span><span class="co">#&gt; 6   AP01 2023 jun 130.7 Api&lt;U+00E1&gt;rio Primavera Laranjeira      268</span></span>
-<span><span class="co">#&gt;   mel_relativo</span></span>
-<span><span class="co">#&gt; 1    3.6018657</span></span>
-<span><span class="co">#&gt; 2           NA</span></span>
-<span><span class="co">#&gt; 3    2.1835821</span></span>
-<span><span class="co">#&gt; 4    1.1037313</span></span>
-<span><span class="co">#&gt; 5    0.6529851</span></span>
-<span><span class="co">#&gt; 6    0.4876866</span></span></code></pre></div>
-<p>Podemos também verificar a estrutura e os tipos das variáveis:</p>
+<code class="sourceCode R"><span><span class="va">DATASET</span></span>
+<span><span class="co">#&gt; Boletim: 8 unidades, 3 anos e 10 meses sem registro.</span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 288 x 8</span></span></span>
+<span><span class="co">#&gt;    codigo   ano mes     mel nome                   florada colmeias mel_relativo</span></span>
+<span><span class="co">#&gt;    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;fct&gt;</span> <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                  <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 1</span> AP01    <span style="text-decoration: underline;">2</span>023 jan    965. <span style="color: #949494;">"</span>Api\u00e1rio Primave~ Laranj~      268        3.60 </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 2</span> AP01    <span style="text-decoration: underline;">2</span>023 fev     <span style="color: #BB0000;">NA</span>  <span style="color: #949494;">"</span>Api\u00e1rio Primave~ Laranj~      268       <span style="color: #BB0000;">NA</span>    </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 3</span> AP01    <span style="text-decoration: underline;">2</span>023 mar    585. <span style="color: #949494;">"</span>Api\u00e1rio Primave~ Laranj~      268        2.18 </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 4</span> AP01    <span style="text-decoration: underline;">2</span>023 abr    296. <span style="color: #949494;">"</span>Api\u00e1rio Primave~ Laranj~      268        1.10 </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 5</span> AP01    <span style="text-decoration: underline;">2</span>023 mai    175  <span style="color: #949494;">"</span>Api\u00e1rio Primave~ Laranj~      268        0.653</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 6</span> AP01    <span style="text-decoration: underline;">2</span>023 jun    131. <span style="color: #949494;">"</span>Api\u00e1rio Primave~ Laranj~      268        0.488</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 7</span> AP01    <span style="text-decoration: underline;">2</span>023 jul    127. <span style="color: #949494;">"</span>Api\u00e1rio Primave~ Laranj~      268        0.474</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 8</span> AP01    <span style="text-decoration: underline;">2</span>023 ago    229. <span style="color: #949494;">"</span>Api\u00e1rio Primave~ Laranj~      268        0.855</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 9</span> AP01    <span style="text-decoration: underline;">2</span>023 set    533. <span style="color: #949494;">"</span>Api\u00e1rio Primave~ Laranj~      268        1.99 </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span> AP01    <span style="text-decoration: underline;">2</span>023 out   <span style="text-decoration: underline;">1</span>002. <span style="color: #949494;">"</span>Api\u00e1rio Primave~ Laranj~      268        3.74 </span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># i 278 more rows</span></span></span></code></pre></div>
+<p>Podemos verificar a estrutura e os tipos das variáveis:</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/str.html" class="external-link">str</a></span><span class="op">(</span><span class="va">DATASET</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Classes 'tbl_df', 'tbl' and 'data.frame':    288 obs. of  8 variables:</span></span>
-<span><span class="co">#&gt;  $ codigo      : chr  "AP01" "AP01" "AP01" "AP01" ...</span></span>
-<span><span class="co">#&gt;  $ ano         : int  2023 2023 2023 2023 2023 2023 2023 2023 2023 2023 ...</span></span>
+<span><span class="co">#&gt; boletim [288 x 8] (S3: boletim/tbl_df/tbl/data.frame)</span></span>
+<span><span class="co">#&gt;  $ codigo      : chr [1:288] "AP01" "AP01" "AP01" "AP01" ...</span></span>
+<span><span class="co">#&gt;  $ ano         : int [1:288] 2023 2023 2023 2023 2023 2023 2023 2023 2023 2023 ...</span></span>
 <span><span class="co">#&gt;  $ mes         : Factor w/ 12 levels "jan","fev","mar",..: 1 2 3 4 5 6 7 8 9 10 ...</span></span>
-<span><span class="co">#&gt;  $ mel         : num  965 NA 585 296 175 ...</span></span>
-<span><span class="co">#&gt;  $ nome        : chr  "Api&lt;U+00E1&gt;rio Primavera" "Api&lt;U+00E1&gt;rio Primavera" "Api&lt;U+00E1&gt;rio Primavera" "Api&lt;U+00E1&gt;rio Primavera" ...</span></span>
-<span><span class="co">#&gt;  $ florada     : chr  "Laranjeira" "Laranjeira" "Laranjeira" "Laranjeira" ...</span></span>
-<span><span class="co">#&gt;  $ colmeias    : int  268 268 268 268 268 268 268 268 268 268 ...</span></span>
-<span><span class="co">#&gt;  $ mel_relativo: num  3.602 NA 2.184 1.104 0.653 ...</span></span></code></pre></div>
+<span><span class="co">#&gt;  $ mel         : num [1:288] 965 NA 585 296 175 ...</span></span>
+<span><span class="co">#&gt;  $ nome        : chr [1:288] "Api&lt;U+00E1&gt;rio Primavera" "Api&lt;U+00E1&gt;rio Primavera" "Api&lt;U+00E1&gt;rio Primavera" "Api&lt;U+00E1&gt;rio Primavera" ...</span></span>
+<span><span class="co">#&gt;  $ florada     : chr [1:288] "Laranjeira" "Laranjeira" "Laranjeira" "Laranjeira" ...</span></span>
+<span><span class="co">#&gt;  $ colmeias    : int [1:288] 268 268 268 268 268 268 268 268 268 268 ...</span></span>
+<span><span class="co">#&gt;  $ mel_relativo: num [1:288] 3.602 NA 2.184 1.104 0.653 ...</span></span></code></pre></div>
 <div class="section level3">
-<h3 id="produção-anual">Produção anual<a class="anchor" aria-label="anchor" href="#produ%C3%A7%C3%A3o-anual"></a>
+<h3 id="produção-por-unidade-produtora">Produção por unidade produtora<a class="anchor" aria-label="anchor" href="#produ%C3%A7%C3%A3o-por-unidade-produtora"></a>
+</h3>
+<p>A função <code><a href="../reference/resumos.html">resumir_unidade()</a></code> apresenta um resumo da
+produção total, da quantidade de meses com registros e da produtividade
+relativa média de cada unidade produtora.</p>
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/resumos.html">resumir_unidade</a></span><span class="op">(</span><span class="va">DATASET</span><span class="op">)</span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 8 x 6</span></span></span>
+<span><span class="co">#&gt;   codigo nome                        florada meses producao_total media_relativa</span></span>
+<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                       <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> AP01   <span style="color: #949494;">"</span>Api\u00e1rio Primavera<span style="color: #949494;">"</span>    Laranj~    33         <span style="text-decoration: underline;">20</span>446.           2.31</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> AP02   <span style="color: #949494;">"</span>Api\u00e1rio Tr\u00eas Ir~ Laranj~    34         <span style="text-decoration: underline;">26</span>511.           2.61</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> AP03   <span style="color: #949494;">"</span>Api\u00e1rio Boa Esperan\~ Silves~    36         <span style="text-decoration: underline;">21</span>667.           2.20</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">4</span> AP04   <span style="color: #949494;">"</span>Api\u00e1rio Cap\u00e3o A~ Eucali~    35          <span style="text-decoration: underline;">5</span>843.           2.35</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">5</span> AP05   <span style="color: #949494;">"</span>Api\u00e1rio Monte Alegre<span style="color: #949494;">"</span> Silves~    33         <span style="text-decoration: underline;">11</span>878.           2.71</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">6</span> AP07   <span style="color: #949494;">"</span>Api\u00e1rio Pinhalzinho<span style="color: #949494;">"</span>  Silves~    36         <span style="text-decoration: underline;">25</span>894.           2.47</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">7</span> AP08   <span style="color: #949494;">"</span>Api\u00e1rio Santa Rita<span style="color: #949494;">"</span>   Eucali~    36         <span style="text-decoration: underline;">27</span>561.           2.56</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">8</span> AP09   <span style="color: #949494;">"</span>Api\u00e1rio S\u00e3o Jor~ Eucali~    35          <span style="text-decoration: underline;">9</span>654.           2.44</span></span></code></pre></div>
+</div>
+<div class="section level3">
+<h3 id="conferência-da-produção-anual">Conferência da produção anual<a class="anchor" aria-label="anchor" href="#confer%C3%AAncia-da-produ%C3%A7%C3%A3o-anual"></a>
 </h3>
 <p>Para verificar a produção registrada em cada ano, utilizamos a função
-<code><a href="../reference/conferir_producao.html">conferir_producao()</a></code>, desenvolvida no pacote
-<code>boletim</code>.</p>
-<p>Essa função resume o número de registros, a quantidade de unidades
-produtoras, os meses sem registro de produção e o total de mel produzido
-em cada ano.</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<code><a href="../reference/conferir_producao.html">conferir_producao()</a></code>.</p>
+<p>O método <code><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary()</a></code> da classe <code>boletim</code> também
+apresenta essa conferência.</p>
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/conferir_producao.html">conferir_producao</a></span><span class="op">(</span><span class="va">DATASET</span><span class="op">)</span></span>
+<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 3 x 5</span></span></span>
+<span><span class="co">#&gt;     ano linhas unidades meses_sem_registro soma_valores_registrados</span></span>
+<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>              <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>                    <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span>  <span style="text-decoration: underline;">2</span>023     96        8                  3                   <span style="text-decoration: underline;">49</span>027.</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span>  <span style="text-decoration: underline;">2</span>024     96        8                  5                   <span style="text-decoration: underline;">50</span>212.</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span>  <span style="text-decoration: underline;">2</span>025     96        8                  2                   <span style="text-decoration: underline;">50</span>214.</span></span></code></pre></div>
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">DATASET</span><span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 3 x 5</span></span></span>
 <span><span class="co">#&gt;     ano linhas unidades meses_sem_registro soma_valores_registrados</span></span>
 <span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>              <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>                    <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
@@ -140,7 +173,7 @@ de florada. Essa classificação permite comparar a quantidade de mel
 produzida entre os diferentes grupos.</p>
 <p>A função <code><a href="../reference/resumos.html">resumir_categoria()</a></code> apresenta um resumo da
 produção por categoria.</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/resumos.html">resumir_categoria</a></span><span class="op">(</span><span class="va">DATASET</span><span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 3 x 3</span></span></span>
 <span><span class="co">#&gt;   florada    producao_total producao_relativa</span></span>
@@ -157,7 +190,7 @@ importante observar como essa produção se comportou ao longo dos
 anos.</p>
 <p>A função <code><a href="../reference/resumos.html">resumir_categoria_ano()</a></code> permite analisar a
 produção de cada categoria separadamente em 2023, 2024 e 2025.</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/resumos.html">resumir_categoria_ano</a></span><span class="op">(</span><span class="va">DATASET</span><span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 9 x 4</span></span></span>
 <span><span class="co">#&gt;     ano florada    producao_total producao_relativa</span></span>
@@ -181,7 +214,7 @@ produtividade relativa média mensal, considerando os registros
 disponíveis em cada ano.</p>
 <p>A função <code><a href="../reference/resumos.html">resumir_sazonalidade()</a></code> calcula a média da
 produtividade relativa por mês e ano.</p>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/resumos.html">resumir_sazonalidade</a></span><span class="op">(</span><span class="va">DATASET</span><span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 36 x 3</span></span></span>
 <span><span class="co">#&gt;      ano mes   media_relativa</span></span>
@@ -197,6 +230,12 @@ produtividade relativa por mês e ano.</p>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;"> 9</span>  <span style="text-decoration: underline;">2</span>023 set            2.13 </span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span>  <span style="text-decoration: underline;">2</span>023 out            3.92 </span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># i 26 more rows</span></span></span></code></pre></div>
+<p>O método <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> da classe <code>boletim</code> permite
+visualizar esse comportamento ao longo dos meses, comparando os três
+anos analisados.</p>
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">DATASET</span><span class="op">)</span></span></code></pre></div>
+<p><img src="analise-producao-mel_files/figure-html/unnamed-chunk-10-1.png" class="r-plt" alt="" width="700"></p>
 </div>
 <div class="section level3">
 <h3 id="meses-de-menor-e-maior-produtividade">Meses de menor e maior produtividade<a class="anchor" aria-label="anchor" href="#meses-de-menor-e-maior-produtividade"></a>
@@ -207,7 +246,7 @@ ano.</p>
 <p>A função <code><a href="../reference/resumos.html">resumir_extremos_sazonalidade()</a></code> permite
 localizar esses períodos e comparar o comportamento sazonal da
 produtividade entre os anos analisados.</p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/resumos.html">resumir_extremos_sazonalidade</a></span><span class="op">(</span></span>
 <span>  <span class="fu"><a href="../reference/resumos.html">resumir_sazonalidade</a></span><span class="op">(</span><span class="va">DATASET</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
@@ -229,7 +268,7 @@ considerando o número de colmeias de cada unidade produtora.</p>
 <p>Para avaliar o comportamento geral da produtividade ao longo dos
 anos, calculamos a média anual da produtividade relativa, considerando
 os registros disponíveis.</p>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/resumos.html">resumir_media_anual</a></span><span class="op">(</span><span class="va">DATASET</span><span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 3 x 2</span></span></span>
 <span><span class="co">#&gt;     ano media_relativa</span></span>
@@ -245,7 +284,7 @@ os registros disponíveis.</p>
 analisado, comparamos a média de 2023 com a média de 2025.</p>
 <p>A função <code><a href="../reference/resumos.html">calcular_variacao_anual()</a></code> calcula a variação
 percentual entre esses dois anos.</p>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/resumos.html">calcular_variacao_anual</a></span><span class="op">(</span></span>
 <span>  <span class="fu"><a href="../reference/resumos.html">resumir_media_anual</a></span><span class="op">(</span><span class="va">DATASET</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
@@ -263,7 +302,7 @@ apresentam maior produtividade média, considerando o número de
 colmeias.</p>
 <p>A função <code><a href="../reference/resumos.html">resumir_media_categoria()</a></code> calcula a
 produtividade relativa média para cada categoria.</p>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/resumos.html">resumir_media_categoria</a></span><span class="op">(</span><span class="va">DATASET</span><span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 3 x 2</span></span></span>
 <span><span class="co">#&gt;   florada    media_relativa</span></span>
@@ -272,6 +311,18 @@ produtividade relativa média para cada categoria.</p>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> Eucalipto            2.45</span></span>
 <span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> Silvestre            2.45</span></span></code></pre></div>
 </div>
+</div>
+<div class="section level2">
+<h2 id="tratamento-dos-meses-sem-registro">Tratamento dos meses sem registro<a class="anchor" aria-label="anchor" href="#tratamento-dos-meses-sem-registro"></a>
+</h2>
+<p>Os meses sem registro de produção são representados por
+<code>NA</code>, conforme a indicação “-” nos arquivos originais. Esses
+valores não são substituídos por zero, pois a ausência de registro não
+significa necessariamente ausência de produção.</p>
+<p>Nas somas, os valores ausentes são ignorados. Nas médias de
+produtividade relativa, são considerados apenas os registros
+disponíveis. A quantidade de meses sem registro é apresentada
+separadamente na conferência anual.</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

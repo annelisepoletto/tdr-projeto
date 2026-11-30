@@ -31,6 +31,7 @@ colmeia.
 producao <- empilhar_anos()
 dados_completos <- juntar_cadastro(producao)
 head(dados_completos)
+#> Boletim: 1 unidades, 1 anos e 1 meses sem registro.
 #> # A tibble: 6 x 8
 #>   codigo   ano mes     mel nome                    florada colmeias mel_relativo
 #>   <chr>  <int> <fct> <dbl> <chr>                   <chr>      <int>        <dbl>

@@ -28,6 +28,7 @@ unidade, ano e mês.
 ``` r
 dados <- empilhar_anos()
 head(dados)
+#> Boletim: 1 unidades, 1 anos e 1 meses sem registro.
 #> # A tibble: 6 x 4
 #>   codigo   ano mes     mel
 #>   <chr>  <int> <fct> <dbl>

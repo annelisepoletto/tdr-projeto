@@ -33,3 +33,15 @@ resumir_media_categoria(dados)
 
 As funções retornam tabelas com diferentes resumos da produção e da
 produtividade relativa.
+
+## Details
+
+Os meses sem registro de produção são representados por NA, conforme a
+indicação "-" nos arquivos originais. Esses valores não são substituídos
+por zero, pois a ausência de registro não significa ausência de
+produção.
+
+Nos cálculos de produção total, os valores NA são ignorados. Nas médias
+de produtividade relativa, são considerados somente os registros
+disponíveis. A quantidade de meses sem registro é contabilizada
+separadamente na conferência anual.

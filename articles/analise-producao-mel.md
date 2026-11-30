@@ -3,6 +3,8 @@
 ``` r
 
 library(boletim)
+
+data("DATASET", package = "boletim")
 ```
 
 ## Introdução
@@ -17,8 +19,9 @@ número de colmeias.
 
 O objetivo é explorar a distribuição da produção entre as unidades,
 comparar os resultados por categoria de florada e ano, além de
-investigar padrões sazonais da produtividade. \## Conhecendo a base de
-dados
+investigar padrões sazonais da produtividade.
+
+## Conhecendo a base de dados
 
 O conjunto de dados `DATASET` contém informações mensais sobre a
 produção de mel das unidades produtoras nos anos de 2023, 2024 e 2025.
@@ -28,56 +31,90 @@ base inclui informações sobre o código e o nome da unidade, a categoria
 de florada, o número de colmeias, a quantidade de mel produzida e a
 produtividade relativa ao número de colmeias.
 
-A seguir, apresentamos as primeiras observações da base.
+O objeto pertence à classe `boletim`, que possui métodos próprios de
+impressão, resumo e visualização.
 
 ``` r
 
-head(DATASET)
-#>   codigo  ano mes   mel                     nome    florada colmeias
-#> 1   AP01 2023 jan 965.3 Api<U+00E1>rio Primavera Laranjeira      268
-#> 2   AP01 2023 fev    NA Api<U+00E1>rio Primavera Laranjeira      268
-#> 3   AP01 2023 mar 585.2 Api<U+00E1>rio Primavera Laranjeira      268
-#> 4   AP01 2023 abr 295.8 Api<U+00E1>rio Primavera Laranjeira      268
-#> 5   AP01 2023 mai 175.0 Api<U+00E1>rio Primavera Laranjeira      268
-#> 6   AP01 2023 jun 130.7 Api<U+00E1>rio Primavera Laranjeira      268
-#>   mel_relativo
-#> 1    3.6018657
-#> 2           NA
-#> 3    2.1835821
-#> 4    1.1037313
-#> 5    0.6529851
-#> 6    0.4876866
+DATASET
+#> Boletim: 8 unidades, 3 anos e 10 meses sem registro.
+#> # A tibble: 288 x 8
+#>    codigo   ano mes     mel nome                   florada colmeias mel_relativo
+#>    <chr>  <int> <fct> <dbl> <chr>                  <chr>      <int>        <dbl>
+#>  1 AP01    2023 jan    965. "Api\u00e1rio Primave~ Laranj~      268        3.60 
+#>  2 AP01    2023 fev     NA  "Api\u00e1rio Primave~ Laranj~      268       NA    
+#>  3 AP01    2023 mar    585. "Api\u00e1rio Primave~ Laranj~      268        2.18 
+#>  4 AP01    2023 abr    296. "Api\u00e1rio Primave~ Laranj~      268        1.10 
+#>  5 AP01    2023 mai    175  "Api\u00e1rio Primave~ Laranj~      268        0.653
+#>  6 AP01    2023 jun    131. "Api\u00e1rio Primave~ Laranj~      268        0.488
+#>  7 AP01    2023 jul    127. "Api\u00e1rio Primave~ Laranj~      268        0.474
+#>  8 AP01    2023 ago    229. "Api\u00e1rio Primave~ Laranj~      268        0.855
+#>  9 AP01    2023 set    533. "Api\u00e1rio Primave~ Laranj~      268        1.99 
+#> 10 AP01    2023 out   1002. "Api\u00e1rio Primave~ Laranj~      268        3.74 
+#> # i 278 more rows
 ```
 
-Podemos também verificar a estrutura e os tipos das variáveis:
+Podemos verificar a estrutura e os tipos das variáveis:
 
 ``` r
 
 str(DATASET)
-#> Classes 'tbl_df', 'tbl' and 'data.frame':    288 obs. of  8 variables:
-#>  $ codigo      : chr  "AP01" "AP01" "AP01" "AP01" ...
-#>  $ ano         : int  2023 2023 2023 2023 2023 2023 2023 2023 2023 2023 ...
+#> boletim [288 x 8] (S3: boletim/tbl_df/tbl/data.frame)
+#>  $ codigo      : chr [1:288] "AP01" "AP01" "AP01" "AP01" ...
+#>  $ ano         : int [1:288] 2023 2023 2023 2023 2023 2023 2023 2023 2023 2023 ...
 #>  $ mes         : Factor w/ 12 levels "jan","fev","mar",..: 1 2 3 4 5 6 7 8 9 10 ...
-#>  $ mel         : num  965 NA 585 296 175 ...
-#>  $ nome        : chr  "Api<U+00E1>rio Primavera" "Api<U+00E1>rio Primavera" "Api<U+00E1>rio Primavera" "Api<U+00E1>rio Primavera" ...
-#>  $ florada     : chr  "Laranjeira" "Laranjeira" "Laranjeira" "Laranjeira" ...
-#>  $ colmeias    : int  268 268 268 268 268 268 268 268 268 268 ...
-#>  $ mel_relativo: num  3.602 NA 2.184 1.104 0.653 ...
+#>  $ mel         : num [1:288] 965 NA 585 296 175 ...
+#>  $ nome        : chr [1:288] "Api<U+00E1>rio Primavera" "Api<U+00E1>rio Primavera" "Api<U+00E1>rio Primavera" "Api<U+00E1>rio Primavera" ...
+#>  $ florada     : chr [1:288] "Laranjeira" "Laranjeira" "Laranjeira" "Laranjeira" ...
+#>  $ colmeias    : int [1:288] 268 268 268 268 268 268 268 268 268 268 ...
+#>  $ mel_relativo: num [1:288] 3.602 NA 2.184 1.104 0.653 ...
 ```
 
-### Produção anual
+### Produção por unidade produtora
+
+A função
+[`resumir_unidade()`](https://annelisepoletto.github.io/tdr-projeto/reference/resumos.md)
+apresenta um resumo da produção total, da quantidade de meses com
+registros e da produtividade relativa média de cada unidade produtora.
+
+``` r
+
+resumir_unidade(DATASET)
+#> # A tibble: 8 x 6
+#>   codigo nome                        florada meses producao_total media_relativa
+#>   <chr>  <chr>                       <chr>   <int>          <dbl>          <dbl>
+#> 1 AP01   "Api\u00e1rio Primavera"    Laranj~    33         20446.           2.31
+#> 2 AP02   "Api\u00e1rio Tr\u00eas Ir~ Laranj~    34         26511.           2.61
+#> 3 AP03   "Api\u00e1rio Boa Esperan\~ Silves~    36         21667.           2.20
+#> 4 AP04   "Api\u00e1rio Cap\u00e3o A~ Eucali~    35          5843.           2.35
+#> 5 AP05   "Api\u00e1rio Monte Alegre" Silves~    33         11878.           2.71
+#> 6 AP07   "Api\u00e1rio Pinhalzinho"  Silves~    36         25894.           2.47
+#> 7 AP08   "Api\u00e1rio Santa Rita"   Eucali~    36         27561.           2.56
+#> 8 AP09   "Api\u00e1rio S\u00e3o Jor~ Eucali~    35          9654.           2.44
+```
+
+### Conferência da produção anual
 
 Para verificar a produção registrada em cada ano, utilizamos a função
-[`conferir_producao()`](https://annelisepoletto.github.io/tdr-projeto/reference/conferir_producao.md),
-desenvolvida no pacote `boletim`.
+[`conferir_producao()`](https://annelisepoletto.github.io/tdr-projeto/reference/conferir_producao.md).
 
-Essa função resume o número de registros, a quantidade de unidades
-produtoras, os meses sem registro de produção e o total de mel produzido
-em cada ano.
+O método [`summary()`](https://rdrr.io/r/base/summary.html) da classe
+`boletim` também apresenta essa conferência.
 
 ``` r
 
 conferir_producao(DATASET)
+#> # A tibble: 3 x 5
+#>     ano linhas unidades meses_sem_registro soma_valores_registrados
+#>   <int>  <int>    <int>              <int>                    <dbl>
+#> 1  2023     96        8                  3                   49027.
+#> 2  2024     96        8                  5                   50212.
+#> 3  2025     96        8                  2                   50214.
+```
+
+``` r
+
+summary(DATASET)
 #> # A tibble: 3 x 5
 #>     ano linhas unidades meses_sem_registro soma_valores_registrados
 #>   <int>  <int>    <int>              <int>                    <dbl>
@@ -163,6 +200,17 @@ resumir_sazonalidade(DATASET)
 #> 10  2023 out            3.92 
 #> # i 26 more rows
 ```
+
+O método [`plot()`](https://rdrr.io/r/graphics/plot.default.html) da
+classe `boletim` permite visualizar esse comportamento ao longo dos
+meses, comparando os três anos analisados.
+
+``` r
+
+plot(DATASET)
+```
+
+![](analise-producao-mel_files/figure-html/unnamed-chunk-10-1.png)
 
 ### Meses de menor e maior produtividade
 
@@ -250,3 +298,15 @@ resumir_media_categoria(DATASET)
 #> 2 Eucalipto            2.45
 #> 3 Silvestre            2.45
 ```
+
+## Tratamento dos meses sem registro
+
+Os meses sem registro de produção são representados por `NA`, conforme a
+indicação “-” nos arquivos originais. Esses valores não são substituídos
+por zero, pois a ausência de registro não significa necessariamente
+ausência de produção.
+
+Nas somas, os valores ausentes são ignorados. Nas médias de
+produtividade relativa, são considerados apenas os registros
+disponíveis. A quantidade de meses sem registro é apresentada
+separadamente na conferência anual.
