@@ -4,14 +4,20 @@
 \alias{ler_producao}
 \title{Lê um arquivo anual de produção de mel}
 \usage{
-ler_producao(caminho)
+ler_producao(caminho = caminho_extdata("mel_2023.csv"))
 }
 \arguments{
-\item{caminho}{Caminho do arquivo anual de produção.}
+\item{caminho}{Caminho do arquivo anual de produção.
+Por padrão, utiliza mel_2023.csv, incluído em inst/extdata.}
 }
 \value{
 Tabela com a produção mensal das unidades.
 }
 \description{
 Lê um arquivo anual de produção de mel
+}
+\examples{
+producao <- ler_producao()
+head(producao)
+
 }

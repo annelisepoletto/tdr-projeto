@@ -7,11 +7,19 @@
 arrumar_producao(dados)
 }
 \arguments{
-\item{dados}{Tabela de produção anual no formato largo.}
+\item{dados}{Tabela de produção anual no formato largo,
+contendo o código da unidade, o ano e os doze meses.}
 }
 \value{
-Tabela com uma linha por unidade e mês.
+Tabela com uma linha por unidade, ano e mês,
+com os meses organizados em ordem cronológica.
 }
 \description{
 Transforma a produção mensal para o formato longo
+}
+\examples{
+dados <- ler_producao()
+dados$ano <- 2023L
+arrumar_producao(dados)
+
 }

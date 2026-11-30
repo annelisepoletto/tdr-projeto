@@ -2,16 +2,27 @@
 % Please edit documentation in R/transformar.R
 \name{empilhar_anos}
 \alias{empilhar_anos}
-\title{Empilha os arquivos anuais de produção}
+\title{Empilha os três arquivos anuais de produção}
 \usage{
-empilhar_anos(caminhos)
+empilhar_anos(
+  caminhos = c(caminho_extdata("mel_2023.csv"), caminho_extdata("mel_2024.csv"),
+    caminho_extdata("mel_2025.csv"))
+)
 }
 \arguments{
-\item{caminhos}{Vetor com os caminhos dos arquivos anuais.}
+\item{caminhos}{Vetor com os caminhos dos três arquivos
+anuais de produção. Por padrão, utiliza os arquivos
+incluídos em inst/extdata.}
 }
 \value{
-Tabela com a produção de todos os anos.
+Tabela com a produção dos três anos no formato
+longo, com uma linha por unidade, ano e mês.
 }
 \description{
-Empilha os arquivos anuais de produção
+Empilha os três arquivos anuais de produção
+}
+\examples{
+dados <- empilhar_anos()
+head(dados)
+
 }

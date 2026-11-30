@@ -4,16 +4,26 @@
 \alias{juntar_cadastro}
 \title{Junta a produção ao cadastro e calcula a produção relativa}
 \usage{
-juntar_cadastro(producao, cadastro)
+juntar_cadastro(producao, cadastro = ler_cadastro())
 }
 \arguments{
-\item{producao}{Tabela de produção no formato longo.}
+\item{producao}{Tabela de produção no formato longo,
+contendo código, ano, mês e quantidade de mel.}
 
-\item{cadastro}{Tabela de informações cadastrais.}
+\item{cadastro}{Tabela com as informações cadastrais
+das unidades. Por padrão, utiliza o cadastro incluído
+em inst/extdata.}
 }
 \value{
-Tabela integrada com produção relativa.
+Tabela integrada com as informações cadastrais
+e a produção relativa por colmeia.
 }
 \description{
 Junta a produção ao cadastro e calcula a produção relativa
+}
+\examples{
+producao <- empilhar_anos()
+dados_completos <- juntar_cadastro(producao)
+head(dados_completos)
+
 }

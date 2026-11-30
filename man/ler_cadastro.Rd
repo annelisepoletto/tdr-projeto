@@ -4,14 +4,20 @@
 \alias{ler_cadastro}
 \title{Lê o arquivo de cadastro das unidades produtoras}
 \usage{
-ler_cadastro(caminho)
+ler_cadastro(caminho = caminho_extdata("cadastro.csv"))
 }
 \arguments{
-\item{caminho}{Caminho do arquivo cadastro.csv.}
+\item{caminho}{Caminho do arquivo cadastro.csv.
+Por padrão, utiliza o arquivo incluído em inst/extdata.}
 }
 \value{
-Tabela com as informações cadastrais.
+Tabela com as informações cadastrais das unidades.
 }
 \description{
 Lê o arquivo de cadastro das unidades produtoras
+}
+\examples{
+cadastro <- ler_cadastro()
+head(cadastro)
+
 }
