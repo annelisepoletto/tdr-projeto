@@ -1,0 +1,26 @@
+Package: boletim
+Title: Análise da Produção de Mel
+Version: 0.1.0
+URL: https://annelisepoletto.github.io/tdr-projeto/
+Authors@R:
+    person("Annelise", "Poletto", email = "poletto1302@gmail.com", role = c("aut", "cre"))
+Description: Provides simulated honey production data and functions to explore and summarize production over time, including comparisons across producing units and years.
+Encoding: UTF-8
+License: GPL (>= 3)
+Language: pt-BR
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.2
+Imports: 
+    dplyr,
+    purrr,
+    readr,
+    tibble,
+    tidyr
+Depends: 
+    R (>= 4.1.0)
+LazyData: true
+Suggests: 
+    knitr,
+    rmarkdown,
+    testthat
+VignetteBuilder: knitr
