@@ -2,23 +2,23 @@
 
 Localiza um arquivo de dados incluído no pacote
 
-## Usage
+## Uso
 
 ``` r
 caminho_extdata(arquivo)
 ```
 
-## Arguments
+## Argumentos
 
 - arquivo:
 
   Nome do arquivo localizado em inst/extdata.
 
-## Value
+## Valor
 
 Caminho completo do arquivo solicitado.
 
-## Examples
+## Exemplos
 
 ``` r
 caminho_extdata("cadastro.csv")

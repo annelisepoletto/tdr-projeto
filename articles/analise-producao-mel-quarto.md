@@ -45,14 +45,13 @@ conferencia |>
   )
 ```
 
-| Ano | Linhas | Unidades | Meses sem registro | Produ\<U+00E7\>\<U+00E3\>o total (kg) |
-|---:|---:|---:|---:|:---|
-| 2023 | 96 | 8 | 3 | 49.027,2 |
-| 2024 | 96 | 8 | 5 | 50.212,1 |
-| 2025 | 96 | 8 | 2 | 50.214,5 |
+|  Ano | Linhas | Unidades | Meses sem registro | Produção total (kg) |
+|-----:|-------:|---------:|-------------------:|:--------------------|
+| 2023 |     96 |        8 |                  3 | 49.027,2            |
+| 2024 |     96 |        8 |                  5 | 50.212,1            |
+| 2025 |     96 |        8 |                  2 | 50.214,5            |
 
-Confer\<U+00EA\>ncia anual da produ\<U+00E7\>\<U+00E3\>o de mel. {.table
-.caption-top}
+Conferência anual da produção de mel. {.table .caption-top}
 
 No total, foram identificados 10 meses sem registro de produção.
 
@@ -103,22 +102,23 @@ extremos_sazonalidade |>
   )
 ```
 
-| Ano | Classifica\<U+00E7\>\<U+00E3\>o | M\<U+00EA\>s | M\<U+00E9\>dia relativa (kg/colmeia) |
-|---:|:---|:---|:---|
-| 2023 | Maior m\<U+00E9\>dia | nov | 5,03 |
-| 2023 | Menor m\<U+00E9\>dia | jun | 0,49 |
-| 2024 | Maior m\<U+00E9\>dia | nov | 5,17 |
-| 2024 | Menor m\<U+00E9\>dia | jun | 0,48 |
-| 2025 | Maior m\<U+00E9\>dia | dez | 5,13 |
-| 2025 | Menor m\<U+00E9\>dia | jun | 0,49 |
+|  Ano | Classificação | Mês | Média relativa (kg/colmeia) |
+|-----:|:--------------|:----|:----------------------------|
+| 2023 | Maior média   | nov | 5,03                        |
+| 2023 | Menor média   | jun | 0,49                        |
+| 2024 | Maior média   | nov | 5,17                        |
+| 2024 | Menor média   | jun | 0,48                        |
+| 2025 | Maior média   | dez | 5,13                        |
+| 2025 | Menor média   | jun | 0,49                        |
 
-Meses de maior e menor produtividade relativa m\<U+00E9\>dia. {.table
+Meses de maior e menor produtividade relativa média. {.table
 .caption-top}
 
-Considerando os anos separadamente, os meses de maior média foram: **:
-()**.
+Considerando os anos separadamente, os meses de maior média foram:
+**2023: nov (5,03); 2024: nov (5,17); 2025: dez (5,13)**.
 
-Já os meses de menor média foram: **: ()**.
+Já os meses de menor média foram: **2023: jun (0,49); 2024: jun (0,48);
+2025: jun (0,49)**.
 
 A figura apresenta a evolução da produtividade relativa média mensal,
 permitindo comparar o comportamento sazonal entre os três anos.
@@ -168,13 +168,13 @@ medias_categoria |>
   )
 ```
 
-| Categoria de florada | M\<U+00E9\>dia relativa (kg/colmeia) |
-|:---------------------|:-------------------------------------|
-| Laranjeira           | 2,46                                 |
-| Eucalipto            | 2,45                                 |
-| Silvestre            | 2,45                                 |
+| Categoria de florada | Média relativa (kg/colmeia) |
+|:---------------------|:----------------------------|
+| Laranjeira           | 2,46                        |
+| Eucalipto            | 2,45                        |
+| Silvestre            | 2,45                        |
 
-Produtividade relativa m\<U+00E9\>dia por categoria de florada. {.table
+Produtividade relativa média por categoria de florada. {.table
 .caption-top}
 
 A categoria com maior produtividade relativa média foi **Laranjeira**,

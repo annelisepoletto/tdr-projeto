@@ -3,7 +3,7 @@
 Conjunto de funções para resumir a produção de mel por unidade
 produtora, categoria de florada, ano e sazonalidade.
 
-## Usage
+## Uso
 
 ``` r
 resumir_unidade(dados)
@@ -23,18 +23,18 @@ calcular_variacao_anual(dados)
 resumir_media_categoria(dados)
 ```
 
-## Arguments
+## Argumentos
 
 - dados:
 
   Base de dados de produção de mel.
 
-## Value
+## Valor
 
 As funções retornam tabelas com diferentes resumos da produção e da
 produtividade relativa.
 
-## Details
+## Detalhes
 
 Os meses sem registro de produção são representados por NA, conforme a
 indicação "-" nos arquivos originais. Esses valores não são substituídos

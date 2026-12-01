@@ -2,29 +2,29 @@
 
 Lê um arquivo anual de produção de mel
 
-## Usage
+## Uso
 
 ``` r
 ler_producao(caminho = caminho_extdata("mel_2023.csv"))
 ```
 
-## Arguments
+## Argumentos
 
 - caminho:
 
   Caminho do arquivo anual de produção. Por padrão, utiliza
   mel_2023.csv, incluído em inst/extdata.
 
-## Value
+## Valor
 
 Tabela com a produção mensal das unidades.
 
-## Examples
+## Exemplos
 
 ``` r
 producao <- ler_producao()
 head(producao)
-#> # A tibble: 6 x 13
+#> # A tibble: 6 × 13
 #>   codigo   jan   fev   mar   abr   mai   jun   jul   ago   set   out   nov   dez
 #>   <chr>  <dbl> <dbl> <dbl> <dbl> <dbl> <dbl> <dbl> <dbl> <dbl> <dbl> <dbl> <dbl>
 #> 1 AP01    965.   NA   585. 296.  175   131.  127.   229.  533. 1002. 1224. 1137.

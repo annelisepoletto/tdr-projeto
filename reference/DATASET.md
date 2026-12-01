@@ -3,7 +3,7 @@
 Conjunto de dados com informações mensais sobre a produção de mel de
 unidades produtoras de uma cooperativa, nos anos de 2023, 2024 e 2025.
 
-## Format
+## Formato
 
 Um tibble da classe `boletim` com 288 linhas e 8 variáveis:
 
@@ -40,7 +40,7 @@ Um tibble da classe `boletim` com 288 linhas e 8 variáveis:
 
   Produção mensal de mel por colmeia, em quilogramas por colmeia.
 
-## Details
+## Detalhes
 
 Cada linha representa uma unidade produtora em determinado mês e ano. O
 conjunto reúne informações sobre a identificação das unidades, a

@@ -2,7 +2,7 @@
 
 Empilha os três arquivos anuais de produção
 
-## Usage
+## Uso
 
 ``` r
 empilhar_anos(
@@ -11,25 +11,25 @@ empilhar_anos(
 )
 ```
 
-## Arguments
+## Argumentos
 
 - caminhos:
 
   Vetor com os caminhos dos três arquivos anuais de produção. Por
   padrão, utiliza os arquivos incluídos em inst/extdata.
 
-## Value
+## Valor
 
 Tabela com a produção dos três anos no formato longo, com uma linha por
 unidade, ano e mês.
 
-## Examples
+## Exemplos
 
 ``` r
 dados <- empilhar_anos()
 head(dados)
 #> Boletim: 1 unidades, 1 anos e 1 meses sem registro.
-#> # A tibble: 6 x 4
+#> # A tibble: 6 × 4
 #>   codigo   ano mes     mel
 #>   <chr>  <int> <fct> <dbl>
 #> 1 AP01    2023 jan    965.

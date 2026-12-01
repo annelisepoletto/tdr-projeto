@@ -2,19 +2,19 @@
 
 Resume os registros de produção para cada ano.
 
-## Usage
+## Uso
 
 ``` r
 conferir_producao(dados)
 ```
 
-## Arguments
+## Argumentos
 
 - dados:
 
   Base de dados de produção.
 
-## Value
+## Valor
 
 Uma tabela com o número de registros, unidades, meses sem registro e
 produção total registrada por ano.

@@ -1,17 +1,16 @@
-# Authors and Citation
+# Autores e citação
 
-## Authors
+## Autores
 
-- **Annelise Poletto**. Author, maintainer.
+- **Annelise Poletto**. Autor, mantenedor.
 
-## Citation
+## Citação
 
-Source:
+Fonte:
 [`DESCRIPTION`](https://github.com/annelisepoletto/tdr-projeto/blob/main/DESCRIPTION)
 
-Poletto A (2026). *boletim: An\<U+00E1\>lise da
-Produ\<U+00E7\>\<U+00E3\>o de Mel*. R package version 0.1.0,
-<https://annelisepoletto.github.io/tdr-projeto/>.
+Poletto A (2026). *boletim: Análise da Produção de Mel*. R package
+version 0.1.0, <https://annelisepoletto.github.io/tdr-projeto/>.
 
     @Manual{,
       title = {boletim: Análise da Produção de Mel},
