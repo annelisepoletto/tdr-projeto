@@ -1,7 +1,8 @@
 Package: boletim
 Title: Análise da Produção de Mel
 Version: 0.1.0
-URL: https://annelisepoletto.github.io/tdr-projeto/
+URL: https://annelisepoletto.github.io/tdr-projeto/, https://github.com/annelisepoletto/tdr-projeto
+BugReports: https://github.com/annelisepoletto/tdr-projeto/issues
 Authors@R:
     person("Annelise", "Poletto", email = "poletto1302@gmail.com", role = c("aut", "cre"))
 Description: Provides simulated honey production data and functions to explore and summarize production over time, including comparisons across producing units and years.

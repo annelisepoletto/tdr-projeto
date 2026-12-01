@@ -1,3 +1,39 @@
 url: https://annelisepoletto.github.io/tdr-projeto/
+
 template:
   bootstrap: 5
+
+lang: pt
+
+reference:
+  - title: "Leitura dos dados"
+    contents:
+      - caminho_extdata
+      - ler_cadastro
+      - ler_producao
+
+  - title: "Transformação dos dados"
+    contents:
+      - arrumar_producao
+      - empilhar_anos
+      - juntar_cadastro
+
+  - title: "Validação dos dados"
+    contents:
+      - conferir_producao
+
+  - title: "Resumos estatísticos"
+    contents:
+      - resumos
+      - resumir_unidade
+      - resumir_categoria
+      - resumir_categoria_ano
+      - resumir_sazonalidade
+      - resumir_extremos_sazonalidade
+      - resumir_media_anual
+      - calcular_variacao_anual
+      - resumir_media_categoria
+
+  - title: "Conjunto de dados"
+    contents:
+      - DATASET
