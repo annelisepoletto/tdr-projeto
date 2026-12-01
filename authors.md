@@ -7,7 +7,7 @@
 ## Citação
 
 Fonte:
-[`DESCRIPTION`](https://github.com/annelisepoletto/tdr-projeto/blob/main/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/annelisepoletto/tdr-projeto/blob/v0.1.0/DESCRIPTION)
 
 Poletto A (2026). *boletim: Análise da Produção de Mel*. R package
 version 0.1.0, <https://annelisepoletto.github.io/tdr-projeto/>.
