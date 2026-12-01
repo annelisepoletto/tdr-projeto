@@ -37,6 +37,7 @@
 <li><a class="dropdown-item" href="articles/analise-producao-mel-quarto.html">Análise da Produção de Mel</a></li>
   </ul>
 </li>
+<li class="nav-item"><a class="nav-link" href="news/index.html">Changelog</a></li>
       </ul>
 <ul class="navbar-nav">
 <li class="nav-item"><form class="form-inline" role="search">
@@ -53,18 +54,21 @@
   <main id="main" class="col-md-9"><div class="section level1">
 <div class="page-header"><h1 id="boletim">boletim<a class="anchor" aria-label="anchor" href="#boletim"></a>
 </h1></div>
-<p>O pacote <code>boletim</code> reúne dados simulados de produção de mel e funções para organizar, explorar e resumir a produção ao longo do tempo. Permite analisar a produção por unidade produtora, categoria e ano, além de investigar padrões sazonais e variações anuais.</p>
+<p>O pacote <strong>boletim</strong> reúne dados simulados de produção de mel e funções para organizar, explorar e resumir a produção ao longo do tempo. Permite analisar a produção por unidade produtora, categoria e ano, além de investigar padrões sazonais e variações anuais.</p>
+<p><a href="https://github.com/annelisepoletto/tdr-projeto/actions/workflows/R-CMD-check.yaml" class="external-link"><img src="https://github.com/annelisepoletto/tdr-projeto/actions/workflows/R-CMD-check.yaml/badge.svg" alt="R-CMD-check"></a> <a href="https://github.com/annelisepoletto/tdr-projeto/actions/workflows/pkgdown.yaml" class="external-link"><img src="https://github.com/annelisepoletto/tdr-projeto/actions/workflows/pkgdown.yaml/badge.svg" alt="pkgdown"></a></p>
+<p><strong>Site de documentação:</strong> <a href="https://annelisepoletto.github.io/tdr-projeto/" class="uri">https://annelisepoletto.github.io/tdr-projeto/</a></p>
 <div class="section level2">
 <h2 id="instalação">Instalação<a class="anchor" aria-label="anchor" href="#instala%C3%A7%C3%A3o"></a>
 </h2>
-<p>Você pode instalar a versão de desenvolvimento diretamente do GitHub:</p>
+<p>A versão 0.1.0 pode ser instalada diretamente do GitHub utilizando o pacote <code>pak</code>:</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># install.packages("pak")</span></span>
-<span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak</a></span><span class="op">(</span><span class="st">"annelisepoletto/tdr-projeto"</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak</a></span><span class="op">(</span><span class="st">"annelisepoletto/tdr-projeto@v0.1.0"</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="exemplo-de-uso">Exemplo de uso<a class="anchor" aria-label="anchor" href="#exemplo-de-uso"></a>
 </h2>
+<p>Após instalar o pacote, carregue a biblioteca e utilize as funções disponíveis para explorar os dados:</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://annelisepoletto.github.io/tdr-projeto/">boletim</a></span><span class="op">)</span></span>
 <span></span>
@@ -83,20 +87,47 @@
 <div class="section level2">
 <h2 id="dados">Dados<a class="anchor" aria-label="anchor" href="#dados"></a>
 </h2>
-<p>O conjunto <code>DATASET</code> contém registros simulados de produção de mel de diferentes unidades produtoras, ao longo dos anos de 2023 a 2025.</p>
-<p>Os dados incluem informações sobre unidade produtora, ano, mês, quantidade de mel produzido, categoria, número de colmeias e produção relativa por colmeia.</p>
+<p>O conjunto <code>DATASET</code> contém 288 registros de produção mensal de oito unidades produtoras, distribuídos entre os anos de 2023, 2024 e 2025. Cada linha representa uma unidade produtora em determinado mês e ano.</p>
+<p>Os dados utilizados são fornecidos junto ao pacote, no diretório <code>inst/extdata</code>, em arquivos CSV contendo o cadastro das unidades produtoras e os registros anuais de produção (<code>mel_2023.csv</code>, <code>mel_2024.csv</code> e <code>mel_2025.csv</code>). O arquivo <code>LEIA-ME.txt</code> apresenta informações complementares sobre a estrutura dos dados e os registros de produção.</p>
+<p>As variáveis disponíveis incluem identificação da unidade produtora, ano, mês, quantidade de mel produzido, categoria de florada, número de colmeias e produção relativa por colmeia.</p>
+<p>Os meses sem registro são representados por <code>NA</code> e não são substituídos por zero, pois a ausência de informação não significa necessariamente ausência de produção.</p>
 </div>
 <div class="section level2">
-<h2 id="análise">Análise<a class="anchor" aria-label="anchor" href="#an%C3%A1lise"></a>
+<h2 id="documentação-e-análise">Documentação e análise<a class="anchor" aria-label="anchor" href="#documenta%C3%A7%C3%A3o-e-an%C3%A1lise"></a>
 </h2>
-<p>Para consultar uma análise exploratória com exemplos de utilização das funções do pacote, acesse a vignette:</p>
+<p>A documentação completa das funções, dos dados e dos métodos da classe <code>boletim</code> está disponível no site:</p>
+<p><a href="https://annelisepoletto.github.io/tdr-projeto/" class="uri">https://annelisepoletto.github.io/tdr-projeto/</a></p>
+<p>Uma análise exploratória com exemplos de utilização das funções do pacote está disponível na vinheta:</p>
+<p><a href="https://annelisepoletto.github.io/tdr-projeto/articles/analise-producao-mel-quarto.html">Análise da produção de mel</a></p>
+<p>Para consultar as vinhetas após a instalação:</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/vignette.html" class="external-link">vignette</a></span><span class="op">(</span><span class="st">"analise-producao-mel"</span>, package <span class="op">=</span> <span class="st">"boletim"</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/browseVignettes.html" class="external-link">browseVignettes</a></span><span class="op">(</span><span class="st">"boletim"</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="section level2">
+<h2 id="testes-e-qualidade-do-pacote">Testes e qualidade do pacote<a class="anchor" aria-label="anchor" href="#testes-e-qualidade-do-pacote"></a>
+</h2>
+<p>O pacote possui testes automatizados desenvolvidos com <code>testthat</code>, organizados em arquivos específicos para as funções de leitura, transformação, resumo dos dados, conjunto de dados e métodos da classe S3.</p>
+<p>A cobertura dos testes, medida com o pacote <code>covr</code>, foi de <strong>100%</strong>.</p>
+<p>Na verificação local com <code>devtools::check()</code>, realizada em R 4.4.2, foram obtidos os seguintes resultados:</p>
+<ul>
+<li>0 erros;</li>
+<li>0 avisos;</li>
+<li>1 NOTE.</li>
+</ul>
+<p>A única NOTE foi referente à mensagem <code>unable to verify current time</code>, ocasionada pela impossibilidade de o ambiente de execução verificar o horário atual. Essa observação não indicou problemas de sintaxe, dependências, documentação, testes ou funcionamento do pacote.</p>
+<p>A integração contínua é realizada pelo GitHub Actions, com o workflow <code>R-CMD-check</code>, que executa a verificação do pacote em cinco configurações de sistema operacional e versão do R. O workflow <code>pkgdown</code> realiza a construção e publicação automática do site de documentação a cada envio à branch <code>main</code>.</p>
+</div>
+<div class="section level2">
+<h2 id="uso-de-ferramentas-de-inteligência-artificial">Uso de ferramentas de inteligência artificial<a class="anchor" aria-label="anchor" href="#uso-de-ferramentas-de-intelig%C3%AAncia-artificial"></a>
+</h2>
+<p>Durante o desenvolvimento deste projeto, foi utilizado o <strong>ChatGPT, da OpenAI</strong>, como ferramenta de apoio à programação e à documentação.</p>
+<p>A ferramenta foi utilizada para auxiliar na compreensão e revisão de trechos de código em R, elaboração e organização dos testes automatizados, documentação das funções, construção da vinheta, configuração dos workflows de integração contínua e resolução de problemas encontrados durante o desenvolvimento.</p>
+<p>As sugestões foram analisadas e revisadas, e os códigos e resultados foram conferidos por meio de execução no R, testes automatizados com <code>testthat</code>, medição de cobertura com <code>covr</code>, verificação do pacote com <code>devtools::check()</code> e execução dos workflows no GitHub Actions. A utilização da ferramenta não substituiu a análise crítica e a validação dos resultados pela autora.</p>
 </div>
 <div class="section level2">
 <h2 id="autoria">Autoria<a class="anchor" aria-label="anchor" href="#autoria"></a>
 </h2>
-<p>Desenvolvido por Annelise Poletto.</p>
+<p>Desenvolvido por <strong>Annelise Poletto</strong>.</p>
 </div>
 </div>
   </main><aside class="col-md-3"><div class="links">
